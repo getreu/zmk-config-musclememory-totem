@@ -36,12 +36,6 @@
             bindings = <&kp CAPSLOCK>;
         };
 
-        combo_npad {
-            timeout-ms = <100>;
-            key-positions = <28 29>; // Combo `,+.`
-            bindings = <&to NPAD>;
-        };
-
         combo_boot_left {
             timeout-ms = <100>;
             key-positions = <0 1 2 4>; // Combo `Q+W+E+T`
@@ -54,25 +48,46 @@
             bindings = <&bootloader>;
         };
 
-        combo_caps_v_esc {
-            // Port of qmk-vial-src-musclememory-cheapino2 v1.6.0: V+Esc ->
-            // Caps Lock. Replaces combo_caps1 (fn+compose) and
-            // combo_sys_left (v+space), both now redundant since SYST is
-            // reached via the FUNC layer's own thumb keys instead (see
-            // func layer below).
-            timeout-ms = <100>;
-            key-positions = <24 33>; // Combo `v + thumb ESC`
+        // v1.7.0 (port of qmk-vial-src-musclememory-cheapino2): a middle
+        // thumb key plus a home-row key of the same hand, mirrored. The
+        // chords replace v1.6.0's V+Esc, M+Backspace and Comma+Dot. Combos
+        // match key positions on every layer, so the same chord toggles the
+        // layer off again. 50 ms timeout, as COMBO_TERM in QMK, so the
+        // thumb keys' and home-row mods' own holds are not slowed down.
+        combo_caps_esc_a {
+            timeout-ms = <50>;
+            key-positions = <33 10>; // Combo `thumb Esc + A`
             bindings = <&kp CAPSLOCK>;
         };
 
-        combo_symbol_m_bspc {
-            // Port of qmk-vial-src-musclememory-cheapino2 v1.6.0: M+Backspace
-            // -> symbol layer. Replaces combo_symbol (esc+backspace) and
-            // combo_sys_right (m+space), both now redundant for the same
-            // reason as above.
-            timeout-ms = <100>;
-            key-positions = <27 36>; // Combo `m + thumb Backspace`
-            bindings = <&to SYMB>;
+        combo_npad_esc_s {
+            timeout-ms = <50>;
+            key-positions = <33 11>; // Combo `thumb Esc + S`
+            bindings = <&tog NPAD>;
+        };
+
+        combo_symb_esc_d {
+            timeout-ms = <50>;
+            key-positions = <33 12>; // Combo `thumb Esc + D`
+            bindings = <&tog SYMB>;
+        };
+
+        combo_caps_bspc_semi {
+            timeout-ms = <50>;
+            key-positions = <36 19>; // Combo `thumb Backspace + ;`
+            bindings = <&kp CAPSLOCK>;
+        };
+
+        combo_npad_bspc_l {
+            timeout-ms = <50>;
+            key-positions = <36 18>; // Combo `thumb Backspace + L`
+            bindings = <&tog NPAD>;
+        };
+
+        combo_symb_bspc_k {
+            timeout-ms = <50>;
+            key-positions = <36 17>; // Combo `thumb Backspace + K`
+            bindings = <&tog SYMB>;
         };
     };
 
@@ -139,17 +154,6 @@
             hold-trigger-on-release;
         };
 
-        Compose1ToNumpad: Compose1ToNumpad {
-            compatible = "zmk,behavior-tap-dance";
-            label = "Compose1ToNumpad";
-            #binding-cells = <0>;
-            bindings = <&kp K_APP>, <&to 2>;
-
-            // Longer window so the second tap still lands despite the ~100ms
-            // combo delay on the compose key (combo_caps1, position 37).
-            tapping-term-ms = <350>;
-        };
-
         npo: numpad_operator {
             // Numpad arithmetic key: tap = numpad digit/key, hold = secondary
             // operator, tap-then-hold = repeat the numpad key (quick-tap).
@@ -185,7 +189,7 @@
                  &kp Q          &kp W             &kp E      &kp R         &kp T              &kp Y            &kp U              &kp I              &kp O             &kp P
                  &hml LSHIFT A  &hml RIGHT_ALT S  &hml2 1 D  &hml LCTRL F  &hml LEFT_ALT G    &hmr LEFT_ALT H  &hmr RCTRL J       &hmr2 1 K          &hmr RIGHT_ALT L  &hmr RSHIFT SEMICOLON
 &hml LSHIFT TAB  &kp Z          &kp X             &kp C      &hml RGUI V   &kp B              &kp N            &hmr RGUI M        &kp COMMA          &kp DOT           &kp SLASH              &hmr RSHFT ENTER
-                                                  &sl 3      &lt 5 ESC     &hmr LGUI SPACE    &hmr LGUI ENTER  &nbs 4 BACKSPACE  &Compose1ToNumpad
+                                                  &sl 3      &lt 5 ESC     &hmr LGUI SPACE    &hmr LGUI ENTER  &nbs 4 BACKSPACE  &kp K_APP
             >;
         };
 
